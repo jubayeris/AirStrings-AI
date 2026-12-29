@@ -1,0 +1,49 @@
+# AirStrings AI — Development Roadmap & TODO
+
+- [x] **Phase 1: Project initialization and architecture**
+  - [x] Initialize React, Vite, TypeScript (strict)
+  - [x] Configure Vitest, Playwright, ESLint, Prettier, `.gitignore`
+  - [x] Scaffold modular `src/` architecture and domain types
+  - [x] Create `TASK_STATE.md` and `TODO.md`
+  - [x] Add initial unit tests for Phase 1 utilities
+- [x] **Phase 2: Webcam and MediaPipe integration**
+  - [x] Implement `HandLandmarker` service in `src/vision/handTracker.ts`
+  - [x] Implement webcam stream lifecycle & permission handling in `src/hooks/useWebcam.ts` and `src/components/CameraView.tsx`
+  - [x] Add two-hand tracking, tracking-loss handling, mirrored landmarks, and skeleton renderer (`src/graphics/handRenderer.ts`)
+  - [x] Provide camera-disabled demonstration mode toggle
+  - [x] Add Vitest unit tests for landmark processing (`src/tests/landmarkProcessor.test.ts`)
+- [x] **Phase 3: Gesture recognition and string creation**
+  - [x] Implement thumb-index `pinchDetector.ts` with hysteresis
+  - [x] Implement `stringManager.ts` for two-hand string creation, freezing, and reset
+  - [x] Add Vitest unit tests for pinch detection and string creation
+- [x] **Phase 4: Geometry and fingertip crossing detection**
+  - [x] Implement line-segment intersection and crossing direction in `src/utils/geometry.ts` and `src/gestures/crossingDetector.ts`
+  - [x] Add cooldown and hysteresis to prevent duplicate triggers
+  - [x] Implement timestamped fingertip `src/gestures/velocityCalculator.ts`
+  - [x] Add Vitest unit tests for intersections, crossing direction, and velocity
+- [x] **Phase 5: Musical note mapping**
+  - [x] Generate 24 equal-tempered notes across `C, D, Eb, G, Ab` in `noteMapper.ts`
+  - [x] Map longer strings to lower notes and shorter strings to higher notes
+  - [x] Wire `mapLengthToNote` into `StringManager`
+  - [x] Add Vitest unit tests for note mapping and frequency accuracy
+- [x] **Phase 6: Karplus–Strong audio engine**
+  - [x] Implement genuine Karplus–Strong plucked-string synthesis buffer in `karplusStrong.ts`
+  - [x] Wire Web Audio API nodes (`AudioContext`, `AudioBuffer`, `AudioBufferSourceNode`, `GainNode`, `BiquadFilterNode`, `DynamicsCompressorNode`) in `audioEngine.ts` and `audioEffects.ts`
+  - [x] Respect autoplay policies, polyphony, clipping prevention, and resource disposal
+  - [x] Add Vitest unit tests for buffer generation and audio lifecycle
+- [x] **Phase 7: Audio and visual integration**
+  - [x] Implement HTML Canvas 2D renderers (`canvasRenderer.ts`, `stringRenderer.ts`, `particleEffects.ts`)
+  - [x] Separate inference loop from `requestAnimationFrame` render loop
+  - [x] Wire `InstrumentCanvas.tsx` to real crossings, plucking animations, and audio triggers
+- [x] **Phase 8: Complete interface**
+  - [x] Build `ControlPanel.tsx` and `AudioControls.tsx`
+  - [x] Connect Start/Stop Camera, Reset Instrument, Mute, Master Volume, Brightness, Tracking Sensitivity
+  - [x] Polish responsive dark neon layout, SVG logo, and note/counter readouts
+- [x] **Phase 9: Testing, debugging and performance optimization**
+  - [x] Expand Vitest coverage across all modules (11 files, 37 tests)
+  - [x] Add Playwright E2E spec (`e2e/app.spec.ts`)
+  - [x] Document Node 18 vs Playwright Node 20 constraint
+- [x] **Phase 10: GitHub documentation and release**
+  - [x] Write `README.md`, `ARCHITECTURE.md`, installation guide, and gesture instructions
+  - [x] Add `LICENSE` (MIT) and GitHub Actions CI workflow (`.github/workflows/ci.yml`)
+  - [x] Add screenshots and demo video sections (placeholders for local browser capture)
