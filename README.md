@@ -76,10 +76,15 @@ e2e/            Playwright E2E tests
 
 ## Screenshots
 
-_Add screenshots of the live camera mode, multi-string creation, and Demo Mode UI here after capturing in your browser:_
+### Demo Mode (Active Plucking & Particles)
 
-- `docs/screenshots/camera-mode.png` _(placeholder — capture locally)_
-- `docs/screenshots/demo-mode.png` _(placeholder — capture locally)_
+![AirStrings AI Demo Mode with vibrating strings, ripples, particle sparks, and live C4 readout](./docs/screenshots/demo-mode.png)
+
+### Camera Mode (Ready Workspace)
+
+![AirStrings AI Camera Mode ready workspace showing controls, audio synthesis sliders, telemetry, and gesture guide](./docs/screenshots/camera-mode.png)
+
+_This screenshot shows the Camera Mode ready state before enabling a physical webcam; swap it with a live webcam hand-tracking capture once tested locally._
 
 ## Demo Video
 

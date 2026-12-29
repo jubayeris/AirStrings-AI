@@ -25,10 +25,11 @@
 
 ## Known Notes / Warnings
 
-- `@playwright/test@1.66.1` requires Node.js `>=20`; local sandbox runs `Node.js 18.20.4`, so `e2e/app.spec.ts` was not executed locally (CI workflow runs on Node 20).
+- Playwright E2E (`e2e/app.spec.ts`) has been verified locally on Node `v22.23.5` with Chromium (`1 passed`, zero console errors).
 - Live webcam + MediaPipe WASM/model loading from jsDelivr / Google Storage requires a browser with network access and webcam permissions.
-- `README.md` includes placeholder references for browser-captured screenshots and a demo video link.
+- `docs/screenshots/demo-mode.png` and `docs/screenshots/camera-mode.png` are captured from Chromium and embedded in `README.md`; `camera-mode.png` captures the Camera Mode ready workspace and can be swapped with a live webcam tracking shot after local webcam testing.
+- `README.md` still includes a placeholder section for a demo walkthrough video link.
 
 ## Next Recommended Action
 
-- Push the repository to `https://github.com/jubayeris/AirStrings-AI` and capture real screenshots + demo video in a local browser.
+- Test live **Start Camera** hand tracking in a local browser with a physical webcam, optionally replace `docs/screenshots/camera-mode.png` with a live tracking capture, and add a demo video link to `README.md`.
